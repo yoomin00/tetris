@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10131b">
+    <meta name="description" content="A fast, keyboard-friendly arcade Tetris game.">
+    <title>STACK — Tetris</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/app.mjs"></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="wordmark" href="/" aria-label="Stack home"><span class="brand-mark">▦</span> STACK</a>
+        <span class="topbar-note"><span class="live-dot"></span> ARCADE MODE</span>
+      </header>
+
+      <section class="game-layout" aria-label="Tetris game">
+        <div class="intro">
+          <p class="eyebrow">THE CLASSIC, REBUILT</p>
+          <h1>Make room<br>for <span>one more.</span></h1>
+          <p class="intro-copy">Stack clean. Think ahead. Keep the board alive.</p>
+          <div class="desktop-controls" aria-label="Keyboard controls">
+            <p class="controls-heading">CONTROLS</p>
+            <div><kbd>←</kbd><kbd>→</kbd><span>Move</span></div>
+            <div><kbd>↑</kbd><span>Rotate</span></div>
+            <div><kbd>↓</kbd><span>Soft drop</span></div>
+            <div><kbd>SPACE</kbd><span>Hard drop</span></div>
+            <div><kbd>P</kbd><span>Pause</span></div>
+          </div>
+        </div>
+
+        <div class="game-shell">
+          <section class="board-frame" aria-label="Playfield">
+            <canvas id="board" width="300" height="600" aria-label="10 by 20 Tetris board"></canvas>
+            <div id="overlay" class="overlay" aria-live="polite">
+              <div class="overlay-card">
+                <p id="overlay-eyebrow" class="eyebrow">READY WHEN YOU ARE</p>
+                <h2 id="overlay-title">Take your<br><span>first turn.</span></h2>
+                <p id="overlay-copy">Clear lines, chase a high score, and stay in the flow.</p>
+                <button id="start-button" class="primary-button" type="button">START GAME <span>↗</span></button>
+              </div>
+            </div>
+          </section>
+
+          <aside class="sidebar" aria-label="Game status">
+            <section class="stats-card">
+              <p class="card-label">CURRENT RUN</p>
+              <div class="stat-block score-block">
+                <span class="stat-label">SCORE</span>
+                <strong id="score">000000</strong>
+              </div>
+              <div class="stat-row">
+                <div class="stat-block"><span class="stat-label">LEVEL</span><strong id="level">01</strong></div>
+                <div class="stat-block"><span class="stat-label">LINES</span><strong id="lines">00</strong></div>
+              </div>
+              <div class="divider"></div>
+              <div class="next-heading"><span class="card-label">UP NEXT</span><span class="next-count">01</span></div>
+              <canvas id="next" width="120" height="96" aria-label="Next tetromino preview"></canvas>
+            </section>
+            <button id="pause-button" class="pause-button" type="button" disabled><span>Ⅱ</span> PAUSE GAME <kbd>P</kbd></button>
+            <p class="sidebar-hint">A little patience goes a long way.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="mobile-controls" aria-label="Touch controls">
+        <button type="button" data-action="left" aria-label="Move left">←</button>
+        <button type="button" data-action="rotate" aria-label="Rotate">↻</button>
+        <button type="button" data-action="right" aria-label="Move right">→</button>
+        <button type="button" data-action="down" aria-label="Soft drop">↓</button>
+        <button type="button" data-action="drop" aria-label="Hard drop">DROP</button>
+      </section>
+      <footer class="footer"><span>STACK / 001</span><span>BUILT FOR THE NEXT MOVE</span></footer>
+    </main>
+  </body>
+</html>
