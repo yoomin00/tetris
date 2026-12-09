@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "A browser-based single-page Tetris game"
 readme = "README.md"
 authors = [
-    { name = "yoomin", email = "aileen042626@gmail.com" }
+    { name = "yoomin" }
 ]
 requires-python = "==3.12.*"
 dependencies = []
